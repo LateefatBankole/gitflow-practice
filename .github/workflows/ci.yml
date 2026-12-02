@@ -1,0 +1,24 @@
+name: Gitflow Practice CI
+
+on:
+  push:
+    branches:
+      - develop
+  pull_request:
+    branches:
+      - develop
+
+jobs:
+  project-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check required project files
+        run: |
+          test -f README.md
+          test -f login.html
+          test -f contact.html
+          echo "All required project files exist!"
